@@ -1,0 +1,38 @@
+[best_params] yamanishi_GAT.yaml: applied 17 overrides
+    datamodule.dm_cfg.batch_size = 1280
+    module.optimizer.lr = 0.0003812893838038673
+    module.network.layers = [256, 128, 64]
+    module.network.dropout = 0.1
+    module.network.activation_fn = ReLU
+    module.optimizer.weight_decay = 4.54351313609667e-05
+    module.optimizer.optimizer = Adam
+    module.GAT_params.drug_gat.out_channels = 96
+    module.GAT_params.drug_gat.heads = 8
+    module.GAT_params.drug_gat.dropout = 0.3
+    module.GAT_params.drug_gat.add_self_loops = False
+    module.GAT_params.drug_gat.num_layers = 4
+    module.GAT_params.prot_gat.out_channels = 160
+    module.GAT_params.prot_gat.heads = 8
+    module.GAT_params.prot_gat.dropout = 0.2
+    module.GAT_params.prot_gat.add_self_loops = True
+    module.GAT_params.prot_gat.num_layers = 2
+Dataset already splitted. Skipping... 
+Number of samples in training: 31610
+Number of samples in validation: 309
+Number of samples in test: 3994
+======================================================================
+LEAKAGE AUDIT - yamanishi/cold_drug/balanced fold 8
+======================================================================
+  train positives in Y            : 3033
+  TEST positives present in Y     : 0  OK
+  all neighbours in training pool : True  OK
+  no entity is its own neighbour  : True  OK
+  test drugs unseen in training   : 3994/3994 (cold split confirmed)
+
+======================================================================
+PREDICTIVE CHECK - profile features alone, on the test split
+======================================================================
+  test pairs 3994, positives 385, prior 0.0964  (= random-classifier AUPRC)
+  s_drug (neighbour drugs -> this target)    AUPRC=0.6184  AUROC=0.7972  nonzero=11.4%
+  s_prot (this drug -> neighbour targets)    constant, no signal
+  s_drug + s_prot                            AUPRC=0.6184  AUROC=0.7972

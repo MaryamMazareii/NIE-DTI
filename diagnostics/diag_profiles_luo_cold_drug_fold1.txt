@@ -1,0 +1,28 @@
+[best_params] luo.yaml: applied 7 overrides
+    datamodule.dm_cfg.batch_size = 512
+    module.optimizer.lr = 0.0003812893838038673
+    module.network.layers = [256, 128, 64]
+    module.network.dropout = 0.1
+    module.network.activation_fn = ReLU
+    module.optimizer.weight_decay = 4.54351313609667e-05
+    module.optimizer.optimizer = Adam
+Dataset already splitted. Skipping... 
+Number of samples in training: 13355
+Number of samples in validation: 123
+Number of samples in test: 1097
+======================================================================
+LEAKAGE AUDIT - luo/cold_drug/balanced fold 1
+======================================================================
+  train positives in Y            : 1379
+  TEST positives present in Y     : 0  OK
+  all neighbours in training pool : True  OK
+  no entity is its own neighbour  : True  OK
+  test drugs unseen in training   : 0/1097 (NOT COLD)
+
+======================================================================
+PREDICTIVE CHECK - profile features alone, on the test split
+======================================================================
+  test pairs 1097, positives 130, prior 0.1185  (= random-classifier AUPRC)
+  s_drug (neighbour drugs -> this target)    AUPRC=0.6659  AUROC=0.8525  nonzero=13.7%
+  s_prot (this drug -> neighbour targets)    AUPRC=0.1185  AUROC=0.4762  nonzero=4.2%
+  s_drug + s_prot                            AUPRC=0.5896  AUROC=0.8393

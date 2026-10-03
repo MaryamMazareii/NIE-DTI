@@ -15,7 +15,7 @@ This repository extends **DCGAT-DTI** (Abir et al., 2026) — a cross-graph atte
 | Drug graph metric | ChemBERTa Euclidean distance | Morgan-fingerprint Tanimoto distance |
 | Neighbour ranking | raw distance | CSLS local scaling (hubness correction) |
 | Cross-modal selection | computed, then replaced by an all-ones mask | top-*k*, applied before softmax (not after) |
-| Neighbours' known interactions | unused | two explicit scalar features (§2.7 of the manuscript) |
+| Neighbours' known interactions | unused | two explicit scalar features |
 | Contrastive loss | none / uniform negatives | negatives reweighted by hardness |
 
 Drug and protein node features remain frozen, pretrained embeddings (ChemBERTa 768-d, ESM-2 1280-d) throughout — nothing here fine-tunes an encoder. The fingerprint is used only to define the drug-side neighbourhood metric, never as a node feature.

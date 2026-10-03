@@ -32,7 +32,7 @@ report.py         → renders tables/report*.md from the aggregated CSVs
 verify_rerun.py   → re-derives metrics directly from per-run records as a cross-check
 ```
 
-Each `train.py` run writes a self-contained result record (config, measured split audit, test-set fingerprint, learned radius, cross-selection sparsity, validation threshold, parameter/memory counts). `aggregate.py` refuses to build a table from runs that mix validation protocols or that share an identical test-set fingerprint — the second guard exists because an earlier fold-selection defect caused ten nominal folds to silently evaluate the same fold ten times (see Manuscript §3.2).
+Each `train.py` run writes a self-contained result record (config, measured split audit, test-set fingerprint, learned radius, cross-selection sparsity, validation threshold, parameter/memory counts). `aggregate.py` refuses to build a table from runs that mix validation protocols or that share an identical test-set fingerprint — the second guard exists because an earlier fold-selection defect caused ten nominal folds to silently evaluate the same fold ten times.
 
 Example:
 

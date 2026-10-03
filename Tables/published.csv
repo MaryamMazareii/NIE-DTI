@@ -1,0 +1,20 @@
+# DCGAT-DTI's published numbers, for the reproduction-gap figure (fig14).
+#
+# VERIFY EVERY ROW AGAINST THE PAPER BEFORE THE FIGURE GOES IN THE MANUSCRIPT.
+# These were transcribed into this project's README earlier in development and
+# have not been checked against the publication since. A reproduction-gap claim
+# is only as good as the number it is measured against, so each row carries a
+# `verified` flag and figures.py prints a warning for every row still marked
+# no. Set it to yes once you have confirmed the value, the protocol (balanced
+# vs unbalanced) and the metric against the paper's own table.
+#
+# balance: which class ratio the published number was scored under. This is the
+# field most likely to be wrong: the same predictions score 0.371 or 0.767
+# depending on it, so a mismatch here invents a gap that does not exist.
+dataset,split,balance,metric,value,verified,source
+yamanishi,cold_drug,unbalanced,auprc,0.517,no,README table "DCGAT's own unbalanced cold-start results"
+yamanishi,cold_drug,unbalanced,auroc,0.814,no,README "DCGAT published" row
+luo,cold_drug,unbalanced,auprc,0.504,no,README table "DCGAT's own unbalanced cold-start results"
+bindingdb,cold_target,unbalanced,auprc,0.582,no,README table "DCGAT's own unbalanced cold-start results"
+bindingdb,cold_drug,unbalanced,auprc,0.751,no,README table "DCGAT's own unbalanced cold-start results"
+drugbank,cold_target,unbalanced,auprc,0.839,no,README table "DCGAT's own unbalanced cold-start results"

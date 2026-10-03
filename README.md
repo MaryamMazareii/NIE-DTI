@@ -8,7 +8,7 @@ This repository extends **DCGAT-DTI** (Abir et al., 2026) — a cross-graph atte
 
 ## What changes relative to DCGAT-DTI
 
-| Component | DCGAT-DTI (baseline) | HNC-GAT (this work) |
+| Component | DCGAT-DTI (baseline) | NIE-GAT (this work) |
 |---|---|---|
 | Similarity graph | rebuilt inside each minibatch | precomputed once per fold, over training entities only |
 | Edge rule | fixed distance threshold | *k*-nearest, gated by a learned radius |
